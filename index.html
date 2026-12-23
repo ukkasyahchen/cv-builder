@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis CV Profesional — Lembar Isian Membangun CV</title>
+<meta name="description" content="Lembar isian interaktif 9 bagian untuk membangun CV profesional: target lamaran, data diri, pendidikan, pengalaman, organisasi, keahlian, sertifikat, sampai ceklis sebelum dikirim. Jawaban tersimpan otomatis dan bisa diekspor jadi draft CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink: oklch(0.395 0.067 234);
+  --ink-strong: oklch(0.32 0.062 234);
+  --ink-tint: oklch(0.96 0.012 234);
+  --line: oklch(0.92 0.006 234);
+  --line-strong: oklch(0.88 0.008 234);
+  --bg: oklch(0.985 0.003 234);
+  --text: oklch(0.18 0.006 234);
+  --muted: oklch(0.55 0.006 234);
+  --sea: oklch(0.58 0.16 300);
+  --font-display: 'Archivo', sans-serif;
+  --font-body: 'Public Sans', sans-serif;
+  --font-mono: 'Fragment Mono', monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased}
+a{color:inherit; text-decoration:none}
+img{display:block; max-width:100%}
+.wrap{max-width:1280px; margin:0 auto; padding:0 24px; border-left:1px solid var(--line); border-right:1px solid var(--line)}
+section[id]{scroll-margin-top:74px}
+
+/* ── Topbar ── */
+.topbar{position:fixed; inset:0 0 auto 0; z-index:30; background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px; margin:0 auto; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; gap:24px}
+.brand{display:flex; align-items:center; gap:10px}
+.mark{width:28px; height:28px; background:var(--ink); color:white; display:grid; place-items:center; font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.04em}
+.brand-name{font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:-0.02em}
+.nav{display:flex; gap:16px}
+.nav a{font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); padding:6px 0; border-bottom:1px solid transparent}
+.nav a.active{color:var(--ink); border-bottom-color:var(--ink)}
+.actions{display:flex; gap:8px; align-items:center}
+.btn{font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; padding:8px 14px; border:1px solid var(--line-strong); background:white; cursor:pointer; display:inline-flex; align-items:center; gap:6px; color:var(--text)}
+.btn.primary{background:var(--ink); color:white; border-color:var(--ink)}
+.prog{position:absolute; left:0; bottom:-1px; height:2px; width:100%; background:var(--ink); transform:scaleX(0); transform-origin:left center; transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}
+.save-tag{font-family:var(--font-mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink); opacity:0; transition:opacity 260ms cubic-bezier(0.16,1,0.3,1)}
+.save-tag.show{opacity:1}
+
+/* ── Buttons / chips ── */
+.btn{transition:transform 160ms cubic-bezier(0.25,1,0.5,1), background 160ms, border-color 160ms}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(0.97)}
+.btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.chip{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line-strong); padding:5px 9px; background:white; color:var(--ink)}
+.chip.solid{background:var(--ink); color:white; border-color:var(--ink)}
+.chip.sea{border-color:var(--sea); color:var(--sea)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+
+/* ── Hero ── */
+.hero{position:relative; padding-top:64px; overflow-x:clip; background:radial-gradient(640px circle at var(--mx,72%) var(--my,16%), rgba(31,95,127,0.07), transparent 64%)}
+.hero-left{text-align:center; padding:44px 24px 8px; max-width:1200px; margin:0 auto}
+.kicker{font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink)}
+.kicker::before{content:''; width:6px; height:6px; background:var(--ink); display:inline-block; margin-right:8px; vertical-align:0.1em}
+.hero h1{font-family:var(--font-display); font-weight:800; letter-spacing:-0.025em; line-height:1.05; font-size:clamp(36px, 4.6vw, 58px); margin-top:24px; max-width:24ch; margin-left:auto; margin-right:auto; position:relative}
+.hero h1 em{font-style:normal; color:var(--ink)}
+.hero h1 em.hl{position:relative; z-index:0; white-space:nowrap}
+.hero h1 em.hl::before{content:''; position:absolute; left:-0.06em; right:-0.06em; bottom:0.04em; height:0.44em; background:rgba(150,95,200,0.24); z-index:-1; transform:scaleX(0); transform-origin:left center; animation:hlSweep 720ms 640ms cubic-bezier(0.16,1,0.3,1) forwards}
+@keyframes hlSweep{to{transform:scaleX(1)}}
+.hero p.lead{margin-top:16px; font-size:15px; color:var(--muted); max-width:58ch; margin-left:auto; margin-right:auto; line-height:1.65}
+.hero-ctas{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center}
+
+/* Rail 9 bagian */
+.hero-rail{list-style:none; display:grid; grid-template-columns:repeat(9,1fr); gap:0; border-top:1px solid var(--line); margin-top:36px; padding-top:24px}
+.rleg{position:relative; padding:0 14px 0 0}
+.rleg::after{content:''; position:absolute; left:21px; right:0; top:10px; height:1px; background:var(--line-strong); transform-origin:left center}
+.rleg:last-child::after{display:none}
+.rleg .dot{width:21px; height:21px; border:1px solid var(--ink); background:white; display:grid; place-items:center; font-family:var(--font-mono); font-size:9.5px; color:var(--ink); position:relative; z-index:1; transition:transform 220ms cubic-bezier(0.25,1,0.5,1)}
+.rleg.solid .dot{background:var(--ink); color:white}
+.rleg.sea .dot{border-color:var(--sea); color:var(--sea)}
+.rleg:hover .dot{transform:translateY(-2px)}
+.r-name{font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:-0.02em; line-height:1.3; margin-top:13px; color:var(--text)}
+.r-meta{font-family:var(--font-mono); font-size:10px; color:var(--muted); margin-top:4px; letter-spacing:0.02em; line-height:1.45}
+.hero-rail.reveal.in .rleg::after{animation:drawX 560ms var(--ad,0ms) cubic-bezier(0.16,1,0.3,1) both}
+.hero-rail.reveal.in .rleg .dot{animation:dotPop 460ms var(--ad,0ms) cubic-bezier(0.16,1,0.3,1) both}
+@keyframes drawX{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+@keyframes drawY{from{transform:scaleY(0)} to{transform:scaleY(1)}}
+@keyframes dotPop{from{opacity:0; transform:translateY(8px) scale(0.7)} to{opacity:1; transform:none}}
+.hero-rail .rleg:nth-child(1){--ad:200ms}
+.hero-rail .rleg:nth-child(2){--ad:300ms}
+.hero-rail .rleg:nth-child(3){--ad:400ms}
+.hero-rail .rleg:nth-child(4){--ad:500ms}
+.hero-rail .rleg:nth-child(5){--ad:600ms}
+.hero-rail .rleg:nth-child(6){--ad:700ms}
+.hero-rail .rleg:nth-child(7){--ad:800ms}
+.hero-rail .rleg:nth-child(8){--ad:900ms}
+.hero-rail .rleg:nth-child(9){--ad:1000ms}
+
+/* Metric strip */
+.metrics{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:36px}
+.metric{padding:18px 20px; border-right:1px solid var(--line); transition:transform 220ms cubic-bezier(0.25,1,0.5,1), box-shadow 220ms cubic-bezier(0.25,1,0.5,1)}
+.metric:last-child{border-right:0}
+.metric:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,76,101,0.08)}
+.metric .m-k{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.07em; text-transform:uppercase; color:var(--muted)}
+.metric .m-v{font-family:var(--font-display); font-weight:800; font-size:clamp(19px, 2vw, 24px); letter-spacing:-0.015em; margin-top:6px; line-height:1.1; font-variant-numeric:tabular-nums}
+.metric .m-s{font-size:12px; color:var(--muted); margin-top:4px}
+
+/* ── Cara mengisi ── */
+.howto{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); border-top:1px solid var(--line); border-left:1px solid var(--line); margin-top:36px}
+.how{padding:18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:white; transition:transform 220ms cubic-bezier(0.25,1,0.5,1), box-shadow 220ms cubic-bezier(0.25,1,0.5,1)}
+.how:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,76,101,0.08)}
+.how .h-n{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink)}
+.how .h-t{font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:-0.02em; margin-top:8px; line-height:1.3}
+.how .h-d{font-size:13px; color:var(--muted); margin-top:6px; line-height:1.55}
+
+/* ── Kartu bagian (gaya "day") ── */
+.day{padding-top:34px}
+.day:last-of-type{padding-bottom:6px}
+.day > .wrap{background:white; border:1px solid var(--line-strong); padding:34px 26px 30px; max-width:1240px; transition:box-shadow 340ms cubic-bezier(0.16,1,0.3,1)}
+.day > .wrap:hover{box-shadow:0 22px 48px -30px rgba(26,76,101,0.35)}
+.day-head{display:grid; grid-template-columns:132px 1fr auto; gap:26px; align-items:start; padding:0 0 26px}
+.day-date{border:1px solid var(--ink); background:var(--ink); color:white; padding:11px 14px 0}
+.day-date.tint{background:var(--ink-tint); color:var(--ink); border-color:var(--line-strong)}
+.day-date .dm{font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; display:block}
+.day-date .dd{font-family:var(--font-display); font-weight:800; font-size:44px; line-height:1; letter-spacing:-0.03em; display:block; margin-top:7px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.day-date .dw{display:block; margin-top:9px; padding:7px 0 10px; border-top:1px solid rgba(255,255,255,0.32); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase}
+.day-date.tint .dw{border-top-color:rgba(31,95,127,0.3)}
+.day-tag{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); display:flex; gap:8px; align-items:center}
+.day-tag::before{content:''; width:6px; height:6px; background:var(--ink); display:inline-block}
+.day-title{font-family:var(--font-display); font-weight:800; letter-spacing:-0.02em; line-height:1.05; font-size:clamp(26px, 3vw, 36px); margin-top:10px}
+.day-desc{font-size:14.5px; color:var(--muted); margin-top:10px; max-width:64ch}
+
+/* Panel tips (gaya "eta") */
+.eta{background:var(--ink); color:white; padding:18px 20px; min-width:260px; max-width:320px; position:relative; overflow:hidden}
+.eta::after{content:''; position:absolute; inset:0; background:radial-gradient(420px 200px at 88% 0%, rgba(255,255,255,0.10), transparent 65%); pointer-events:none}
+.eta-k{font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; position:relative; z-index:1}
+.eta-v{font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:-0.01em; line-height:1.4; margin-top:7px; position:relative; z-index:1}
+.eta-s{font-size:12.5px; line-height:1.55; opacity:0.85; margin-top:9px; position:relative; z-index:1}
+/* ── Isian / field ── */
+.fields{display:grid; gap:18px; max-width:760px}
+.fields.two{grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); max-width:none}
+.fld{display:grid; gap:7px; margin:0; padding:0; border:0; min-width:0}
+.sf-label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink); display:flex; gap:8px; align-items:baseline; justify-content:space-between}
+.sf-label .opt{color:var(--muted); letter-spacing:0.05em}
+.sf-input{width:100%; box-sizing:border-box; font:inherit; font-size:14px; color:var(--text); padding:10px 12px; border:1px solid var(--line-strong); background:white; transition:border-color 220ms}
+.sf-input::placeholder{color:var(--muted); opacity:0.75}
+.sf-input:focus{outline:none; border-color:var(--ink); box-shadow:0 0 0 3px rgba(31,95,127,0.10)}
+textarea.sf-input{resize:vertical; min-height:88px; line-height:1.55}
+.sf-hint{font-size:12px; color:var(--muted); max-width:62ch; line-height:1.5}
+.sf-chips{display:flex; flex-wrap:wrap; gap:8px}
+.sf-chip{position:relative; display:inline-flex}
+.sf-chip input{position:absolute; inset:0; opacity:0; cursor:pointer; margin:0}
+.sf-chip span{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase; padding:7px 11px; border:1px solid var(--line-strong); background:white; color:var(--muted); transition:border-color 200ms, background 200ms, color 200ms; cursor:pointer}
+.sf-chip:hover span{border-color:var(--ink); color:var(--ink)}
+.sf-chip input:checked + span{background:var(--ink); border-color:var(--ink); color:white; animation:chipPop 200ms cubic-bezier(0.25,1,0.5,1)}
+.sf-chip input:focus-visible + span{outline:2px solid var(--ink); outline-offset:2px}
+@keyframes chipPop{from{transform:scale(0.96)} to{transform:scale(1)}}
+
+/* ── Blok berulang (pendidikan / pengalaman / organisasi) ── */
+.blocks{display:grid; gap:16px}
+.blk{border:1px solid var(--line-strong); background:white; padding:18px; position:relative}
+.blk-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--line)}
+.blk-n{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink); display:flex; gap:8px; align-items:center}
+.blk-n::before{content:''; width:6px; height:6px; background:var(--ink)}
+.blk-x{font-family:var(--font-mono); font-size:10px; letter-spacing:0.07em; text-transform:uppercase; background:none; border:1px solid var(--line-strong); color:var(--muted); padding:4px 9px; cursor:pointer; transition:color 200ms, border-color 200ms}
+.blk-x:hover{color:var(--ink); border-color:var(--ink)}
+.blk-x:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.add-row{margin-top:16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.add-hint{font-family:var(--font-mono); font-size:10.5px; color:var(--muted); letter-spacing:0.03em}
+.empty-state{border:1px dashed var(--line-strong); background:var(--ink-tint); padding:16px 18px; font-size:13px; color:var(--ink); line-height:1.6}
+.empty-state b{font-weight:600}
+
+/* ── Catatan ── */
+.note-box{border:1px solid var(--line); background:var(--ink-tint); padding:15px 16px; margin-top:22px}
+.note-box .side-title{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink)}
+.note-box p{font-size:13px; line-height:1.6; margin-top:7px}
+.note-box ul{margin-top:8px; padding-left:16px; display:grid; gap:4px}
+.note-box li{font-size:13px; line-height:1.55}
+.note-box li::marker{color:var(--ink)}
+.note-box .formula{font-family:var(--font-mono); font-size:12.5px; color:var(--ink); background:white; border:1px solid var(--line-strong); padding:9px 11px; margin-top:9px; line-height:1.6}
+
+/* ── Ceklis ── */
+.checks{display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); border-top:1px solid var(--line); border-left:1px solid var(--line); margin-top:4px}
+.check-item{display:flex; gap:12px; align-items:flex-start; padding:16px 18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:white; cursor:pointer; transition:background 220ms}
+.check-item:hover{background:var(--ink-tint)}
+.check-item input{position:absolute; opacity:0; width:1px; height:1px}
+.ci-box{width:17px; height:17px; flex:none; border:1px solid var(--ink); background:white; display:grid; place-items:center; margin-top:2px; transition:background 200ms}
+.ci-box::after{content:'✓'; font-family:var(--font-mono); font-size:11px; color:white; opacity:0; transform:scale(0.6); transition:opacity 180ms, transform 180ms cubic-bezier(0.25,1,0.5,1)}
+.check-item input:checked ~ .ci-box{background:var(--ink)}
+.check-item input:checked ~ .ci-box::after{opacity:1; transform:none}
+.check-item input:focus-visible ~ .ci-box{outline:2px solid var(--ink); outline-offset:2px}
+.ci-t{font-size:13.5px; line-height:1.5}
+.ci-t span{display:block; font-size:12.5px; color:var(--muted); margin-top:3px}
+.pdf-name{font-family:var(--font-mono); font-size:13px; color:var(--ink); background:white; border:1px solid var(--line-strong); padding:10px 12px; margin-top:9px; overflow-wrap:anywhere}
+
+/* ── Section standar ── */
+.section{border-top:1px solid var(--line); padding:36px 0 40px}
+.section-head{display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end; padding-bottom:20px; border-bottom:1px solid var(--line)}
+.section-title{font-family:var(--font-display); font-weight:800; letter-spacing:-0.02em; font-size:clamp(24px, 2.6vw, 32px); line-height:1.1}
+.section-desc{font-size:14px; color:var(--muted); margin-top:8px; max-width:62ch}
+.grand{background:var(--ink); color:white; padding:18px 22px; text-align:right; min-width:240px}
+.grand .g-k{font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7}
+.grand .g-v{font-family:var(--font-display); font-weight:800; font-size:clamp(24px, 2.8vw, 32px); letter-spacing:-0.03em; line-height:1.05; margin-top:6px; font-variant-numeric:tabular-nums}
+.grand .g-s{font-family:var(--font-mono); font-size:10.5px; opacity:0.7; margin-top:6px}
+
+/* ── Draft ── */
+.draft-panel{border:1px solid var(--line-strong); background:white; margin-top:22px; display:grid; grid-template-columns:1fr; }
+.draft-bar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 16px; background:var(--ink-tint); border-bottom:1px solid var(--line-strong); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink); flex-wrap:wrap}
+.draft-out{font-family:var(--font-mono); font-size:12.5px; line-height:1.7; color:var(--text); padding:20px 22px; max-height:520px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; margin:0}
+.draft-out.placeholder{color:var(--muted)}
+.sf-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding-top:18px; margin-top:18px; border-top:1px solid var(--line)}
+.sf-status{font-family:var(--font-mono); font-size:11px; letter-spacing:0.03em; color:var(--ink); opacity:0; transform:translateY(4px); transition:opacity 260ms cubic-bezier(0.16,1,0.3,1), transform 260ms cubic-bezier(0.16,1,0.3,1)}
+.sf-status.show{opacity:1; transform:none}
+@keyframes shake{10%,90%{transform:translateX(-2px)} 30%,70%{transform:translateX(3px)} 50%{transform:translateX(-3px)}}
+.shake{animation:shake 240ms ease-in-out}
+
+/* ── Footer ── */
+.foot{border-top:1px solid var(--line); padding:26px 0 40px; font-family:var(--font-mono); font-size:11px; letter-spacing:0.03em; color:var(--muted); line-height:1.8; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
+.foot b{color:var(--ink); font-weight:400}
+
+/* ── Reveal & motion ── */
+.reveal{opacity:0; transform:translateY(12px); transition:opacity 560ms cubic-bezier(0.16,1,0.3,1), transform 560ms cubic-bezier(0.16,1,0.3,1)}
+.reveal.in{opacity:1; transform:none}
+.day > .wrap{transition:box-shadow 340ms cubic-bezier(0.16,1,0.3,1)}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1; transform:none; transition:none}
+  .hero h1 em.hl::before{animation:none; transform:scaleX(1)}
+  .hero-rail.reveal.in .rleg::after{animation:none}
+  .hero-rail.reveal.in .rleg .dot{animation:none; opacity:1; transform:none}
+  .rleg .dot, .rleg:hover .dot{transition:none; transform:none}
+  .metric, .how{transition:none}
+  .metric:hover, .how:hover{transform:none; box-shadow:none}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+  .btn:active{transform:none}
+  .sf-chip span, .sf-input, .sf-status, .prog, .save-tag{transition:none}
+  .sf-chip input:checked + span, .shake{animation:none}
+  .ci-box::after{transition:none}
+  .day > .wrap:hover{box-shadow:none}
+}
+
+/* ── Responsive ── */
+@media (max-width: 1080px){
+  .day-head{grid-template-columns:116px 1fr}
+  .eta{grid-column:1 / -1; max-width:none; min-width:0}
+  .hero-rail{grid-template-columns:1fr}
+  .rleg{display:grid; grid-template-columns:22px 1fr; column-gap:14px; padding:0 0 18px}
+  .rleg .dot{grid-column:1; grid-row:1 / span 2; align-self:start}
+  .r-name{grid-column:2; grid-row:1; margin-top:0}
+  .r-meta{grid-column:2; grid-row:2}
+  .rleg::after{left:10px; top:14px; right:auto; bottom:-4px; width:1px; height:auto; transform-origin:center top}
+  .rleg:last-child{padding-bottom:0}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric:nth-child(2n){border-right:0}
+  .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width: 1080px) and (prefers-reduced-motion: no-preference){
+  .hero-rail.reveal.in .rleg::after{animation-name:drawY}
+}
+@media (max-width: 860px){
+  .nav{display:none}
+  .day > .wrap{padding:26px 18px 24px}
+  .day-head{gap:16px}
+  .section-head{grid-template-columns:1fr}
+  .grand{text-align:left; min-width:0}
+}
+@media (max-width: 560px){
+  .actions .btn:not(.primary){display:none}
+  .save-tag{display:none}
+  .day{padding-top:22px}
+  .day > .wrap{padding:22px 14px 20px}
+  .day-head{grid-template-columns:1fr}
+  .day-date{display:inline-block; min-width:132px}
+  .metrics{grid-template-columns:1fr}
+  .metric{border-right:0; border-bottom:1px solid var(--line)}
+  .metric:last-child{border-bottom:0}
+  .hero-left{padding-top:32px}
+  .draft-out{padding:16px 14px; font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="mark">CV</span><span class="brand-name">Kuis CV Profesional</span></div>
+    <nav class="nav">
+      <a href="#s1">01 Target</a>
+      <a href="#s2">02 Data diri</a>
+      <a href="#s3">03 Tentang</a>
+      <a href="#s4">04 Pendidikan</a>
+      <a href="#s5">05 Pengalaman</a>
+      <a href="#s6">06 Organisasi</a>
+      <a href="#s7">07 Keahlian</a>
+      <a href="#s8">08 Sertifikat</a>
+      <a href="#s9">09 Periksa</a>
+    </nav>
+    <div class="actions">
+      <span class="save-tag" id="saveTag">Tersimpan</span>
+      <a class="btn" href="#s1">Mulai</a>
+      <a class="btn primary" href="#draft">Draft CV ↓</a>
+    </div>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-left reveal in">
+      <span class="kicker">Lembar isian · Desember 2026 · 9 bagian · ±30 pertanyaan</span>
+      <h1>Pertanyaan Dasar Membangun <em class="hl">CV Profesional</em></h1>
+      <p class="lead">Jawab bagian demi bagian — tidak harus urut, boleh berhenti kapan saja karena isianmu tersimpan otomatis di browser. Di akhir, semua jawaban dirangkum jadi satu draft CV yang tinggal kamu salin, unduh, atau kirim.</p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#s1">Mulai isi →</a>
+        <a class="btn" href="#draft">Lihat draft</a>
+      </div>
+    </div>
+
+    <ol class="hero-rail reveal in" aria-label="Sembilan bagian lembar isian">
+      <li class="rleg solid"><span class="dot">01</span><div class="r-name">Target lamaran</div><div class="r-meta">3 pertanyaan</div></li>
+      <li class="rleg"><span class="dot">02</span><div class="r-name">Data diri</div><div class="r-meta">4 pertanyaan</div></li>
+      <li class="rleg"><span class="dot">03</span><div class="r-name">Tentang saya</div><div class="r-meta">5 pertanyaan</div></li>
+      <li class="rleg sea"><span class="dot">04</span><div class="r-name">Pendidikan</div><div class="r-meta">per jenjang</div></li>
+      <li class="rleg solid"><span class="dot">05</span><div class="r-name">Pengalaman</div><div class="r-meta">per posisi</div></li>
+      <li class="rleg"><span class="dot">06</span><div class="r-name">Organisasi</div><div class="r-meta">per kegiatan</div></li>
+      <li class="rleg"><span class="dot">07</span><div class="r-name">Keahlian</div><div class="r-meta">4 pertanyaan</div></li>
+      <li class="rleg"><span class="dot">08</span><div class="r-name">Sertifikat &amp; karya</div><div class="r-meta">3 pertanyaan</div></li>
+      <li class="rleg sea"><span class="dot">09</span><div class="r-name">Periksa</div><div class="r-meta">5 ceklis</div></li>
+    </ol>
+
+    <div class="metrics reveal">
+      <div class="metric"><div class="m-k">Progres isi</div><div class="m-v" id="mProg">0%</div><div class="m-s">Tersimpan otomatis di browser</div></div>
+      <div class="metric"><div class="m-k">Bagian terisi</div><div class="m-v" id="mSec">0 / 9</div><div class="m-s">Bagian minimal punya satu jawaban</div></div>
+      <div class="metric"><div class="m-k">Isian terjawab</div><div class="m-v" id="mAns">0 / 0</div><div class="m-s">Termasuk blok berulang</div></div>
+      <div class="metric"><div class="m-k">Draft CV</div><div class="m-v" id="mDraft">Kosong</div><div class="m-s">Muncul di Bagian 09 setelah diisi</div></div>
+    </div>
+
+    <div class="howto reveal">
+      <div class="how"><div class="h-n">01 · Jujur &amp; spesifik</div><div class="h-t">Lewati yang tidak relevan</div><div class="h-d">Tidak semua pertanyaan wajib terisi. Fokus ke yang nyata kamu alami.</div></div>
+      <div class="how"><div class="h-n">02 · Sertakan angka</div><div class="h-t">Beri jelas jumlahnya</div><div class="h-d">Jumlah murid, lama bekerja, hasil yang dicapai — angka membuat klaim kuat.</div></div>
+      <div class="how"><div class="h-n">03 · Tulis dulu, pilih kemudian</div><div class="h-t">Isi semua, baru seleksi</div><div class="h-d">Tulis sebanyak mungkin dulu, baru pilih yang paling sesuai posisi dilamar.</div></div>
+      <div class="how"><div class="h-n">04 · Jangan bagian sensitif</div><div class="h-t">NIK, paspor, rekening</div><div class="h-d">Data pribadi itu tidak boleh masuk CV. Cukup kontak aktif.</div></div>
+    </div>
+  </div>
+</section>
+<!-- ── BAGIAN 01 ── -->
+<section id="s1" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date"><span class="dm">Bagian</span><span class="dd">01</span><span class="dw">3 soal</span></div>
+      <div>
+        <span class="day-tag">Mulai dari sini</span>
+        <h2 class="day-title">Target lamaran</h2>
+        <p class="day-desc">Tentukan dulu posisi dan lembaganya. Semua jawaban berikutnya akan difokuskan ke sini.</p>
+        <div class="chips">
+          <span class="chip solid">3 pertanyaan</span>
+          <span class="chip">Wajib dijawab</span>
+          <span class="chip sea">Kunci kualitas CV</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Tempel syarat lowongan apa adanya</div>
+        <div class="eta-s">Salin 3–5 syarat utama dari iklan lowongan, lalu tandai mana yang sudah bisa kamu buktikan.</div>
+      </div>
+    </div>
+    <div class="fields reveal">
+      <label class="fld">
+        <span class="sf-label">Posisi apa yang Anda lamar, dan di lembaga/perusahaan mana?</span>
+        <input class="sf-input" data-f="pos" type="text" placeholder="Guru Tahfizh — Ponpes Darul Qur'an, Yogyakarta">
+        <span class="sf-hint">Satu baris saja. Kalau belum tahu lembaganya, posisinya dulu boleh.</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Apa 3–5 syarat utama di lowongan tersebut?</span>
+        <textarea class="sf-input" data-f="syarat" rows="4" placeholder="S1 Pendidikan&#10;Pengalaman mengajar 1 tahun&#10;Mampu menghafal 30 juz&#10;Bersedia tinggal di asrama"></textarea>
+        <span class="sf-hint">Tulis satu syarat per baris, sebisa mungkin memakai kata-kata dari iklannya sendiri.</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Syarat mana yang sudah Anda penuhi, dan apa buktinya?</span>
+        <textarea class="sf-input" data-f="terpenuhi" rows="4" placeholder="S1 Pendidikan — lulus LIPIA 2026, IPK 4,73&#10;Pengalaman mengajar — 5 tahun jadi imam &amp; pengajar di Masjid Al Ahdhar"></textarea>
+        <span class="sf-hint">Pola: syarat — bukti. Angka dan nama lembaga membuat bukti dipercaya.</span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAGIAN 02 ── -->
+<section id="s2" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date tint"><span class="dm">Bagian</span><span class="dd">02</span><span class="dw">4 soal</span></div>
+      <div>
+        <span class="day-tag">Identitas</span>
+        <h2 class="day-title">Data diri dan kontak</h2>
+        <p class="day-desc">Cukup kontak yang aktif dan mudah dihubungi. Alamat rumah, NIK, dan nomor rekening tidak perlu ditulis.</p>
+        <div class="chips">
+          <span class="chip solid">4 pertanyaan</span>
+          <span class="chip">Wajib dijawab</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Email &amp; WhatsApp yang benar-benar aktif</div>
+        <div class="eta-s">HRD sering menghubungi dalam 1×24 jam. Cek spam folder untuk email lama.</div>
+      </div>
+    </div>
+    <div class="fields two reveal">
+      <label class="fld">
+        <span class="sf-label">Nama lengkap (beserta gelar)</span>
+        <input class="sf-input" data-f="nama" type="text" placeholder="Muhammad Abdullah, S.Pd.I">
+      </label>
+      <label class="fld">
+        <span class="sf-label">Nomor WhatsApp aktif</span>
+        <input class="sf-input" data-f="wa" type="tel" inputmode="tel" placeholder="0812-3456-7890">
+      </label>
+      <label class="fld">
+        <span class="sf-label">Alamat email aktif</span>
+        <input class="sf-input" data-f="email" type="email" placeholder="nama@gmail.com">
+      </label>
+      <label class="fld">
+        <span class="sf-label">Kota tempat tinggal</span>
+        <input class="sf-input" data-f="kota" type="text" placeholder="Pekanbaru, Riau">
+      </label>
+    </div>
+    <div class="fields reveal" style="margin-top:18px">
+      <label class="fld">
+        <span class="sf-label">Tautan LinkedIn / portofolio <span class="opt">opsional</span></span>
+        <input class="sf-input" data-f="link" type="url" placeholder="https://linkedin.com/in/nama-anda">
+        <span class="sf-hint">Kosongkan bila belum punya. Bisa diisi link GitHub, Google Drive karya, atau blog.</span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAGIAN 03 ── -->
+<section id="s3" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date"><span class="dm">Bagian</span><span class="dd">03</span><span class="dw">5 soal</span></div>
+      <div>
+        <span class="day-tag">Ringkasan profil</span>
+        <h2 class="day-title">Tentang saya</h2>
+        <p class="day-desc">Bagian ini yang dibaca HRD paling awal. Singkat, berangka, dan menunjukkan arah karier.</p>
+        <div class="chips">
+          <span class="chip solid">5 pertanyaan</span>
+          <span class="chip">Wajib dijawab</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Satu klaim, satu angka</div>
+        <div class="eta-s">Daripada “bertanggung jawab atas laporan”, tulis “menyusun laporan mingguan untuk 3 tim”.</div>
+      </div>
+    </div>
+    <div class="fields reveal">
+      <label class="fld">
+        <span class="sf-label">Apa profesi atau latar belakang utama Anda?</span>
+        <input class="sf-input" data-f="profesi" type="text" placeholder="Mahasiswa semester akhir Pendidikan Bahasa Arab, sekaligus pengajar tahfizh">
+      </label>
+      <label class="fld">
+        <span class="sf-label">Berapa lama pengalaman Anda di bidang itu?</span>
+        <input class="sf-input" data-f="lama" type="text" placeholder="5 tahun mengajar nonformal sejak 2021">
+      </label>
+      <label class="fld">
+        <span class="sf-label">Apa 2–3 kekuatan utama yang relevan dengan posisi ini?</span>
+        <textarea class="sf-input" data-f="kekuatan" rows="3" placeholder="Disiplin mengikuti jadwal&#10;Sabar membimbing anak usia dini&#10;Teratur membuat laporan kegiatan"></textarea>
+        <span class="sf-hint">Satu kekuatan per baris, sebisa mungkin yang bisa dibuktikan dengan contoh.</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Apa pencapaian yang paling Anda banggakan?</span>
+        <textarea class="sf-input" data-f="pencapaian" rows="3" placeholder="IPK 4,73 dari 5,00 dan hafalan 30 juz tanpa putus."></textarea>
+        <span class="sf-hint">Pakai angka: IPK, jumlah murid, target yang tuntas, lama bertahan.</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Kontribusi apa yang ingin Anda berikan di tempat yang dilamar?</span>
+        <textarea class="sf-input" data-f="kontribusi" rows="3" placeholder="Membantu program hafalan reguler dan menjaga kedisiplinan jamaah muda."></textarea>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAGIAN 04 ── -->
+<section id="s4" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date tint"><span class="dm">Bagian</span><span class="dd">04</span><span class="dw">per jenjang</span></div>
+      <div>
+        <span class="day-tag">Riwayat pendidikan</span>
+        <h2 class="day-title">Pendidikan</h2>
+        <p class="day-desc">Jawab untuk setiap jenjang, mulai dari yang terbaru. IPK boleh dicantumkan bila membanggakan.</p>
+        <div class="chips">
+          <span class="chip solid">Bisa lebih dari satu</span>
+          <span class="chip">Terbaru di atas</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Skala nilai ditulis bila bukan 4,00</div>
+        <div class="eta-s">Misalnya “nilai akhir 90 (skala 100)” agar perekrut tidak menebak-nebak.</div>
+      </div>
+    </div>
+    <div class="blocks reveal" data-blocks="edu"></div>
+    <div class="add-row reveal">
+      <button type="button" class="btn" data-add="edu">+ Tambah jenjang</button>
+      <span class="add-hint">dari yang terbaru</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAGIAN 05 ── -->
+<section id="s5" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date"><span class="dm">Bagian</span><span class="dd">05</span><span class="dw">per posisi</span></div>
+      <div>
+        <span class="day-tag">Kerja · magang · freelance</span>
+        <h2 class="day-title">Pengalaman kerja, magang, dan freelance</h2>
+        <p class="day-desc">Jawab untuk setiap pengalaman, mulai dari yang terbaru. Magang, freelance, dan proyek kampus tetap dihitung.</p>
+        <div class="chips">
+          <span class="chip solid">Bisa lebih dari satu</span>
+          <span class="chip">Wajib ada angka</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Pakai rumus di bawah ini</div>
+        <div class="eta-s">Kata kerja aktif + apa yang dikerjakan + hasilnya. Hindari “bertanggung jawab atas…”.</div>
+      </div>
+    </div>
+    <div class="blocks reveal" data-blocks="exp"></div>
+    <div class="add-row reveal">
+      <button type="button" class="btn" data-add="exp">+ Tambah pengalaman</button>
+      <span class="add-hint">kosongkan bila belum punya pengalaman</span>
+    </div>
+    <div class="note-box reveal">
+      <div class="side-title">Rumus menulis pengalaman</div>
+      <p>Kata kerja + apa yang dikerjakan + hasilnya.</p>
+      <div class="formula">“Membimbing 12 murid tahfizh secara daring, dengan 8 murid menuntaskan target hafalan dalam 6 bulan.”</div>
+      <p style="margin-top:8px">Angka hanya contoh — ganti dengan data Anda sendiri.</p>
+    </div>
+  </div>
+</section>
+<!-- ── BAGIAN 06 ── -->
+<section id="s6" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date tint"><span class="dm">Bagian</span><span class="dd">06</span><span class="dw">per kegiatan</span></div>
+      <div>
+        <span class="day-tag">Kepanitiaan · relawan · kampus</span>
+        <h2 class="day-title">Organisasi, kepanitiaan, dan relawan</h2>
+        <p class="day-desc">Kegiatan yang menunjukkan peran nyata lebih bernilai daripada sekadar daftar kepanitiaan.</p>
+        <div class="chips">
+          <span class="chip solid">Opsional</span>
+          <span class="chip">Sebutkan peran &amp; periode</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Peran &gt; nama kegiatan</div>
+        <div class="eta-s">“Ketua Divisi Acara, mengurus 30 relawan” lebih kuat dari “Anggota Panitia 2024”.</div>
+      </div>
+    </div>
+    <div class="blocks reveal" data-blocks="org"></div>
+    <div class="add-row reveal">
+      <button type="button" class="btn" data-add="org">+ Tambah kegiatan</button>
+      <span class="add-hint">organisasi, kepanitiaan, atau relawan</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAGIAN 07 ── -->
+<section id="s7" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date"><span class="dm">Bagian</span><span class="dd">07</span><span class="dw">4 soal</span></div>
+      <div>
+        <span class="day-tag">Hard skill &amp; soft skill</span>
+        <h2 class="day-title">Keahlian</h2>
+        <p class="day-desc">Pisahkan yang bisa langsung dipakai (hard skill) dari cara kamu bekerja (soft skill).</p>
+        <div class="chips">
+          <span class="chip solid">4 pertanyaan</span>
+          <span class="chip">Soft skill wajib ber bukti</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Level jangan dilebih-lebihkan</div>
+        <div class="eta-s">“Mahir” berarti bisa dipakai bekerja sehari-hari; kalau baru pernah kursus, tulis “dasar”.</div>
+      </div>
+    </div>
+    <div class="fields reveal">
+      <label class="fld">
+        <span class="sf-label">Keahlian teknis apa yang Anda kuasai (hard skill)?</span>
+        <textarea class="sf-input" data-f="hard" rows="3" placeholder="Menyusun kurikulum tahfizh&#10;Microsoft Word &amp; Excel&#10;Penyuntingan naskah"></textarea>
+        <span class="sf-hint">Satu keahlian per baris.</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Aplikasi apa yang biasa Anda pakai, dan seberapa mahir?</span>
+        <textarea class="sf-input" data-f="apps" rows="3" placeholder="Excel (pivot, vlookup) — mahir&#10;Canva — menengah&#10;Google Forms — mahir"></textarea>
+        <span class="sf-hint">Pola: aplikasi — level (dasar / menengah / mahir).</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Kemampuan interpersonal apa yang menonjol (soft skill), dan kapan membuktikannya?</span>
+        <textarea class="sf-input" data-f="soft" rows="3" placeholder="Teliti — pernah menemukan selisih laporan Rp 2,4 juta sebelum diajukan&#10;Sabar — membimbing 5 anak dengan ritme belajar berbeda"></textarea>
+        <span class="sf-hint">Pola: soft skill — bukti singkatnya. Satu baris per kemampuan.</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Bahasa apa yang Anda kuasai, dan di tingkat apa?</span>
+        <textarea class="sf-input" data-f="bahasa" rows="3" placeholder="Indonesia — native&#10;Arab — aktif (lisan &amp; tulis)&#10;Inggris — dasar"></textarea>
+        <span class="sf-hint">Tingkat: dasar, menengah, mahir. Sertakan sertifikat TOEFL/ijazah bila ada.</span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAGIAN 08 ── -->
+<section id="s8" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date tint"><span class="dm">Bagian</span><span class="dd">08</span><span class="dw">3 soal</span></div>
+      <div>
+        <span class="day-tag">Verifiable</span>
+        <h2 class="day-title">Sertifikat, prestasi, dan karya</h2>
+        <p class="day-desc">Sebutkan penerbit dan tahun agar bisa diverifikasi perekrut saat wawancara.</p>
+        <div class="chips">
+          <span class="chip solid">3 pertanyaan</span>
+          <span class="chip">Opsional</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Karya boleh berupa tautan</div>
+        <div class="eta-s">Foto kegiatan, file laporan, repo GitHub, atau tulisan — yang penting bisa dibuka.</div>
+      </div>
+    </div>
+    <div class="fields reveal">
+      <label class="fld">
+        <span class="sf-label">Pelatihan atau sertifikasi — penerbit — tahun</span>
+        <textarea class="sf-input" data-f="sertif" rows="3" placeholder="Sertifikat Pelatihan Pembelajaran Daring — Kemenag — 2025"></textarea>
+        <span class="sf-hint">Satu sertifikat per baris, format: nama — penerbit — tahun.</span>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Penghargaan atau lomba yang pernah Anda raih</span>
+        <textarea class="sf-input" data-f="prestasi" rows="3" placeholder="Juara 2 Lomba Baca Kitab tingkat provinsi — 2023"></textarea>
+      </label>
+      <label class="fld">
+        <span class="sf-label">Karya, proyek, atau tulisan yang bisa ditunjukkan</span>
+        <textarea class="sf-input" data-f="karya" rows="3" placeholder="Modul tahfizh 6 bulan, dipakai 2 kelas — tautan Google Drive"></textarea>
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- ── BAGIAN 09 ── -->
+<section id="s9" class="day" data-sec>
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div class="day-date"><span class="dm">Bagian</span><span class="dd">09</span><span class="dw">5 ceklis</span></div>
+      <div>
+        <span class="day-tag">Sebelum dikirim</span>
+        <h2 class="day-title">Periksa sebelum dikirim</h2>
+        <p class="day-desc">Lima menit terakhir ini yang membedakan CV rapi dengan CV asal tempel.</p>
+        <div class="chips">
+          <span class="chip solid">5 ceklis</span>
+          <span class="chip sea">Ekspor draft di bawah</span>
+        </div>
+      </div>
+      <div class="eta">
+        <div class="eta-k">Tips</div>
+        <div class="eta-v">Satu halaman, PDF, nama rapi</div>
+        <div class="eta-s">Maksimal 2 halaman hanya bila pengalaman sudah banyak. Baca keras-keras sekali.</div>
+      </div>
+    </div>
+    <div class="checks reveal">
+      <label class="check-item"><input type="checkbox" data-f="ck1"><span class="ci-box" aria-hidden="true"></span><span class="ci-t">Isi sudah sesuai posisi yang dilamar<span>Bukan CV generik untuk semua lowongan</span></span></label>
+      <label class="check-item"><input type="checkbox" data-f="ck2"><span class="ci-box" aria-hidden="true"></span><span class="ci-t">Cukup 1 halaman<span>Maks 2 bila pengalaman banyak</span></span></label>
+      <label class="check-item"><input type="checkbox" data-f="ck3"><span class="ci-box" aria-hidden="true"></span><span class="ci-t">Tanggal, ejaan, dan kontak benar<span>Baca keras-keras sekali</span></span></label>
+      <label class="check-item"><input type="checkbox" data-f="ck4"><span class="ci-box" aria-hidden="true"></span><span class="ci-t">Setiap klaim bisa dibuktikan<span>Siapkan bukti saat wawancara</span></span></label>
+      <label class="check-item"><input type="checkbox" data-f="ck5"><span class="ci-box" aria-hidden="true"></span><span class="ci-t">File disimpan sebagai PDF<span>Nama file pakai pola di bawah</span></span></label>
+    </div>
+    <div class="note-box reveal">
+      <div class="side-title">Nama file yang disarankan</div>
+      <div class="pdf-name" id="pdfName">CV_NamaLengkap_Posisi.pdf</div>
+      <p>Isi nama dan posisi di Bagian 01–02, nama file ini ikut berubah otomatis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DRAFT ── -->
+<section id="draft" class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="day-tag">Hasil akhir</span>
+        <h2 class="section-title" style="margin-top:10px">Draft jawaban CV kamu</h2>
+        <p class="section-desc">Semua jawaban dirangkum otomatis. Salin ke dokumen, unduh sebagai teks, atau kirim lewat WhatsApp.</p>
+      </div>
+      <div class="grand">
+        <div class="g-k">Progres</div>
+        <div class="g-v" id="grandP">0%</div>
+        <div class="g-s" id="grandS">0 dari 9 bagian terisi</div>
+      </div>
+    </div>
+    <div class="draft-panel reveal">
+      <div class="draft-bar"><span>Draft CV · teks siap salin</span><span id="draftMeta">belum ada jawaban</span></div>
+      <pre class="draft-out placeholder" id="draftOut">Belum ada jawaban.
+
+Mulai dari Bagian 01 — Target lamaran. Jawabanmu akan muncul di sini secara langsung, dan tersimpan otomatis kalau kamu menutup tab ini.</pre>
+    </div>
+    <div class="sf-actions reveal">
+      <button type="button" class="btn primary" id="btnCopy">Salin draft</button>
+      <button type="button" class="btn" id="btnDl">Unduh .txt</button>
+      <button type="button" class="btn" id="btnWa">Kirim ke WhatsApp</button>
+      <button type="button" class="btn" id="btnReset">Reset isian</button>
+      <span class="sf-status" id="status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>Sumber: <b>Pertanyaan Dasar Membangun CV Profesional</b> · Lembar isian Desember 2026</span>
+      <span>Isian tersimpan lokal di browser — tidak dikirim ke server mana pun</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* ── Reveal on scroll + scrollspy ── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const d=parseInt(e.target.dataset.delay||0);
+    setTimeout(()=>e.target.classList.add('in'), d);
+    io.unobserve(e.target);
+  }
+}),{threshold:0.10, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{ if(!el.style.transitionDelay) el.dataset.delay=(i%4)*60; io.observe(el); });
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  document.querySelectorAll('.nav a').forEach(a=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(!el) return;
+    const top=el.offsetTop-90;
+    if(y>=top && y<top+el.offsetHeight) a.classList.add('active'); else a.classList.remove('active');
+  });
+},{passive:true});
+
+/* cahaya kursor di hero (mati bila reduced-motion) */
+(()=>{
+  const hero=document.querySelector('.hero'); if(!hero) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();
+    hero.style.setProperty('--mx',(((e.clientX-r.left)/r.width)*100).toFixed(2)+'%');
+    hero.style.setProperty('--my',(((e.clientY-r.top)/r.height)*100).toFixed(2)+'%');
+  },{passive:true});
+})();
+
+/* ── Blok berulang ── */
+const KEY='kuis-cv-pro-12-2026';
+const pad=n=>String(n).padStart(2,'0');
+const chips=(k,opts)=>opts.map(o=>'<label class="sf-chip"><input type="radio" data-k="'+k+'" value="'+o+'"><span>'+o+'</span></label>').join('');
+const TPL={
+  edu:()=>`
+    <div class="blk-head"><span class="blk-n">Jenjang 01</span><button type="button" class="blk-x" data-del>Hapus</button></div>
+    <div class="fields two">
+      <label class="fld"><span class="sf-label">Nama lembaga &amp; jurusan</span><input class="sf-input" data-k="lembaga" type="text" placeholder="S1 Pendidikan Bahasa Arab — LIPIA"></label>
+      <div class="fld"><span class="sf-label">Jenjang</span><span class="sf-chips">${chips('jenjang',['SMA/MA','D3','S1','S2','Sertifikasi','Lainnya'])}</span></div>
+      <label class="fld"><span class="sf-label">Tahun masuk</span><input class="sf-input" data-k="mulai" type="text" inputmode="numeric" placeholder="2022"></label>
+      <label class="fld"><span class="sf-label">Tahun lulus</span><input class="sf-input" data-k="lulus" type="text" inputmode="numeric" placeholder="2026"></label>
+      <label class="fld"><span class="sf-label">IPK / nilai akhir <span class="opt">opsional</span></span><input class="sf-input" data-k="ipk" type="text" placeholder="4,73 / 5,00"></label>
+      <label class="fld"><span class="sf-label">Judul skripsi / penelitian <span class="opt">opsional</span></span><input class="sf-input" data-k="skripsi" type="text" placeholder="—"></label>
+    </div>`,
+  exp:()=>`
+    <div class="blk-head"><span class="blk-n">Pengalaman 01</span><button type="button" class="blk-x" data-del>Hapus</button></div>
+    <div class="fields two">
+      <label class="fld"><span class="sf-label">Jabatan</span><input class="sf-input" data-k="jabatan" type="text" placeholder="Pengajar Tahfizh"></label>
+      <label class="fld"><span class="sf-label">Tempat</span><input class="sf-input" data-k="tempat" type="text" placeholder="Masjid Al Ahdhar, Perawang"></label>
+      <label class="fld"><span class="sf-label">Mulai (bulan &amp; tahun)</span><input class="sf-input" data-k="mulai" type="text" placeholder="Jan 2021"></label>
+      <label class="fld"><span class="sf-label">Selesai (atau “Sekarang”)</span><input class="sf-input" data-k="selesai" type="text" placeholder="Sekarang"></label>
+    </div>
+    <div class="fields" style="margin-top:18px">
+      <label class="fld"><span class="sf-label">3 tugas utama</span><textarea class="sf-input" data-k="tugas" rows="3" placeholder="Menyimak setoran hafalan 5 hari/minggu&#10;Menyusun jadwal piket pengajar&#10;Mendampingi murid yang tertinggal"></textarea><span class="sf-hint">Satu tugas per baris.</span></label>
+      <label class="fld"><span class="sf-label">Masalah yang pernah Anda selesaikan</span><textarea class="sf-input" data-k="masalah" rows="3" placeholder="Murid berhenti di tengah target karena tidak ada pendampingan."></textarea></label>
+      <label class="fld"><span class="sf-label">Hasilnya — sebutkan angka</span><textarea class="sf-input" data-k="hasil" rows="3" placeholder="8 dari 12 murid menuntaskan target hafalan dalam 6 bulan."></textarea></label>
+      <label class="fld"><span class="sf-label">Alat, metode, atau aplikasi</span><input class="sf-input" data-k="alat" type="text" placeholder="Metode tikrar, Google Forms untuk catatan setoran"></label>
+    </div>`,
+  org:()=>`
+    <div class="blk-head"><span class="blk-n">Kegiatan 01</span><button type="button" class="blk-x" data-del>Hapus</button></div>
+    <div class="fields two">
+      <label class="fld"><span class="sf-label">Organisasi / kegiatan</span><input class="sf-input" data-k="nama" type="text" placeholder="Panitia Wisuda Angkatan 12"></label>
+      <label class="fld"><span class="sf-label">Peran Anda</span><input class="sf-input" data-k="peran" type="text" placeholder="Ketua Divisi Acara"></label>
+      <label class="fld"><span class="sf-label">Periode</span><input class="sf-input" data-k="periode" type="text" placeholder="Feb – Mei 2025"></label>
+    </div>
+    <div class="fields" style="margin-top:18px">
+      <label class="fld"><span class="sf-label">Apa yang Anda kerjakan atau hasilkan?</span><textarea class="sf-input" data-k="isi" rows="3" placeholder="Mengkoordinasi 30 relawan dan menyusun rundown acara 3 hari."></textarea></label>
+    </div>`
+};
+const LABEL={edu:'Jenjang', exp:'Pengalaman', org:'Kegiatan'};
+const EMPTY={
+  edu:'Klik “Tambah jenjang” kalau ada jenjang lain (SMA, S1, dan seterusnya).',
+  exp:'Belum ada pengalaman. Kalau kamu fresher, kegiatan kampus di Bagian 06 juga boleh diisi.',
+  org:'Klik “Tambah kegiatan” bila pernah ikut organisasi, kepanitiaan, atau relawan.'
+};
+
+function makeBlock(g){
+  const el=document.createElement('div');
+  el.className='blk'; el.dataset.group=g;
+  el.innerHTML=TPL[g]();
+  const rnd=Math.random().toString(36).slice(2,7);
+  el.querySelectorAll('input[type=radio]').forEach(r=> r.name=g+'_j_'+rnd);
+  return el;
+}
+function fillBlock(b,o){
+  b.querySelectorAll('[data-k]').forEach(el=>{
+    const v=o[el.dataset.k];
+    if(el.type==='radio') el.checked = (v!==undefined && el.value===v);
+    else el.value = (v===undefined||v===null)? '' : v;
+  });
+}
+function renumber(g){
+  const host=document.querySelector('[data-blocks="'+g+'"]');
+  host.querySelectorAll('.blk').forEach((b,i)=>{ b.querySelector('.blk-n').textContent=LABEL[g]+' '+pad(i+1); });
+  const old=host.querySelector('.empty-state'); if(old) old.remove();
+  if(!host.querySelector('.blk')){
+    const d=document.createElement('div'); d.className='empty-state';
+    d.textContent=EMPTY[g];
+    host.appendChild(d);
+  }
+}
+['edu','exp','org'].forEach(g=> renumber(g));
+
+document.addEventListener('click',e=>{
+  const add=e.target.closest('[data-add]');
+  if(add){
+    const g=add.dataset.add, host=document.querySelector('[data-blocks="'+g+'"]');
+    const b=makeBlock(g); host.appendChild(b); renumber(g);
+    const first=b.querySelector('input,textarea'); if(first) first.focus({preventScroll:true});
+    b.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    scheduleSave(); updateAll(); return;
+  }
+  const del=e.target.closest('[data-del]');
+  if(del){ const b=del.closest('.blk'), g=b.dataset.group; b.remove(); renumber(g); scheduleSave(); updateAll(); }
+});
+
+/* ── Simpan & pulihkan ── */
+function collect(){
+  const statics={};
+  document.querySelectorAll('[data-f]').forEach(el=>{ statics[el.dataset.f]= el.type==='checkbox'? el.checked : el.value; });
+  const groups={};
+  Object.keys(TPL).forEach(g=>{
+    groups[g]=[...document.querySelectorAll('[data-blocks="'+g+'"] .blk')].map(b=>{
+      const o={};
+      b.querySelectorAll('[data-k]').forEach(el=>{ if(el.type!=='radio'||el.checked) o[el.dataset.k]=el.value; });
+      return o;
+    });
+  });
+  return {statics,groups};
+}
+let saveT;
+function scheduleSave(){ clearTimeout(saveT); saveT=setTimeout(save,400); }
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(collect())); }catch(e){}
+  const t=document.getElementById('saveTag');
+  t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600);
+}
+(function restore(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if(d){
+    document.querySelectorAll('[data-f]').forEach(el=>{
+      const v=(d.statics||{})[el.dataset.f];
+      if(v===undefined) return;
+      if(el.type==='checkbox') el.checked=!!v; else el.value=v;
+    });
+  }
+  Object.keys(TPL).forEach(g=>{
+    const host=document.querySelector('[data-blocks="'+g+'"]');
+    host.innerHTML='';
+    const arr = d && d.groups && d.groups[g] ? d.groups[g] : [{}];
+    arr.forEach(o=>{ const b=makeBlock(g); fillBlock(b,o); host.appendChild(b); });
+    renumber(g);
+  });
+})();
+/* ── Progres ── */
+function hasVal(el){ if(el.type==='checkbox'||el.type==='radio') return !!el.checked; return !!(el.value||'').trim(); }
+function updateAll(){
+  let total=0, filled=0;
+  document.querySelectorAll('[data-f]').forEach(el=>{ total++; if(hasVal(el)) filled++; });
+  document.querySelectorAll('.blk').forEach(b=>{
+    const seen=new Set();
+    b.querySelectorAll('[data-k]').forEach(el=>{
+      const k=el.dataset.k;
+      if(el.type==='radio'){
+        if(seen.has(k)) return; seen.add(k); total++;
+        if(b.querySelector('input[type=radio][data-k="'+k+'"]:checked')) filled++;
+      } else { total++; if(hasVal(el)) filled++; }
+    });
+  });
+  const secs=[...document.querySelectorAll('section[data-sec]')];
+  let secF=0;
+  secs.forEach(s=>{
+    let any=false;
+    s.querySelectorAll('[data-f],[data-k]').forEach(el=>{ if(hasVal(el)) any=true; });
+    if(any) secF++;
+  });
+  const pct= total? Math.round(filled/total*100) : 0;
+  document.getElementById('mProg').textContent=pct+'%';
+  document.getElementById('mSec').textContent=secF+' / '+secs.length;
+  document.getElementById('mAns').textContent=filled+' / '+total;
+  document.getElementById('mDraft').textContent= hasAny()? 'Siap' : 'Kosong';
+  document.getElementById('grandP').textContent=pct+'%';
+  document.getElementById('grandS').textContent=secF+' dari '+secs.length+' bagian terisi';
+  document.getElementById('prog').style.transform='scaleX('+(pct/100).toFixed(3)+')';
+  /* nama file PDF */
+  const nm=((collect().statics.nama||'').trim()||'NamaLengkap').replace(/\s+/g,'_');
+  const pos=((collect().statics.pos||'').trim()||'Posisi').split(/[—,\-|]/)[0].trim().replace(/\s+/g,'_');
+  document.getElementById('pdfName').textContent='CV_'+nm+'_'+pos+'.pdf';
+  /* draft */
+  const draft=compose();
+  const out=document.getElementById('draftOut');
+  if(draft){ out.textContent=draft; out.classList.remove('placeholder'); }
+  else { out.textContent='Belum ada jawaban.\n\nMulai dari Bagian 01 — Target lamaran. Jawabanmu akan muncul di sini secara langsung, dan tersimpan otomatis kalau kamu menutup tab ini.'; out.classList.add('placeholder'); }
+  document.getElementById('draftMeta').textContent= draft? (draft.length+' karakter · '+secF+' bagian') : 'belum ada jawaban';
+}
+function hasAny(){
+  let a=false;
+  document.querySelectorAll('[data-f]').forEach(el=>{ if(hasVal(el)) a=true; });
+  if(!a) document.querySelectorAll('[data-k]').forEach(el=>{ if(hasVal(el)) a=true; });
+  return a;
+}
+
+/* ── Susun draft ── */
+function compose(){
+  if(!hasAny()) return '';
+  const F={};
+  document.querySelectorAll('[data-f]').forEach(el=> F[el.dataset.f]= el.type==='checkbox'? el.checked : el.value.trim());
+  const L=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const blocks=g=>[...document.querySelectorAll('[data-blocks="'+g+'"] .blk')];
+  const V=(b,k)=>{ const el=b.querySelector('[data-k="'+k+'"]'); return el? el.value.trim():''; };
+  const R=(b,k)=>{ const el=b.querySelector('[data-k="'+k+'"]:checked'); return el? el.value:''; };
+  const filled=arr=>arr.some(x=>x);
+  const out=[];
+  out.push('DRAFT CV — '+(F.nama||'(isi nama di Bagian 02)'));
+  out.push('Posisi dilamar: '+(F.pos||'—'));
+  out.push('Disusun: '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}));
+  out.push('');
+
+  if(F.pos||F.syarat||F.terpenuhi){
+    out.push('01 · TARGET LAMARAN');
+    if(F.pos) out.push('Posisi & lembaga: '+F.pos);
+    if(F.syarat){ out.push('Syarat utama lowongan:'); L(F.syarat).forEach(x=>out.push('  - '+x)); }
+    if(F.terpenuhi){ out.push('Syarat terpenuhi + bukti:'); L(F.terpenuhi).forEach(x=>out.push('  - '+x)); }
+    out.push('');
+  }
+  if(F.nama||F.wa||F.email||F.kota||F.link){
+    out.push('02 · DATA DIRI');
+    if(F.nama) out.push('Nama: '+F.nama);
+    if(F.wa) out.push('WhatsApp: '+F.wa);
+    if(F.email) out.push('Email: '+F.email);
+    if(F.kota) out.push('Kota: '+F.kota);
+    if(F.link) out.push('Tautan: '+F.link);
+    out.push('');
+  }
+  if(F.profesi||F.lama||F.kekuatan||F.pencapaian||F.kontribusi){
+    out.push('03 · TENTANG SAYA');
+    if(F.profesi) out.push('Profesi / latar: '+F.profesi);
+    if(F.lama) out.push('Lama pengalaman: '+F.lama);
+    if(F.kekuatan){ out.push('Kekuatan utama:'); L(F.kekuatan).forEach(x=>out.push('  - '+x)); }
+    if(F.pencapaian) out.push('Pencapaian terbaik: '+F.pencapaian);
+    if(F.kontribusi) out.push('Kontribusi yang ditawarkan: '+F.kontribusi);
+    out.push('');
+  }
+  const edu=blocks('edu').filter(b=> filled([V(b,'lembaga'),V(b,'mulai'),V(b,'lulus'),V(b,'ipk'),V(b,'skripsi'),R(b,'jenjang')]));
+  if(edu.length){
+    out.push('04 · PENDIDIKAN');
+    edu.forEach((b,i)=>{
+      const j=R(b,'jenjang'), yr=[V(b,'mulai'),V(b,'lulus')].filter(Boolean).join('–');
+      out.push('  '+(i+1)+'. '+(V(b,'lembaga')||'—')+(j?' — '+j:'')+(yr?' ('+yr+')':''));
+      if(V(b,'ipk')) out.push('     IPK/nilai: '+V(b,'ipk'));
+      if(V(b,'skripsi')) out.push('     Skripsi/penelitian: '+V(b,'skripsi'));
+    });
+    out.push('');
+  }
+  const exp=blocks('exp').filter(b=> filled([V(b,'jabatan'),V(b,'tempat'),V(b,'tugas'),V(b,'hasil'),V(b,'masalah')]));
+  if(exp.length){
+    out.push('05 · PENGALAMAN');
+    exp.forEach((b,i)=>{
+      const per=[V(b,'mulai'),V(b,'selesai')].filter(Boolean).join(' – ');
+      out.push('  '+(i+1)+'. '+(V(b,'jabatan')||'—')+(V(b,'tempat')?' — '+V(b,'tempat'):'')+(per?' ('+per+')':''));
+      if(L(V(b,'tugas')).length){ out.push('     Tugas:'); L(V(b,'tugas')).forEach(x=>out.push('       - '+x)); }
+      if(V(b,'masalah')) out.push('     Masalah: '+V(b,'masalah'));
+      if(V(b,'hasil')) out.push('     Hasil: '+V(b,'hasil'));
+      if(V(b,'alat')) out.push('     Alat/metode: '+V(b,'alat'));
+    });
+    out.push('');
+  }
+  const org=blocks('org').filter(b=> filled([V(b,'nama'),V(b,'peran'),V(b,'periode'),V(b,'isi')]));
+  if(org.length){
+    out.push('06 · ORGANISASI, KEPANITIAAN & RELAWAN');
+    org.forEach((b,i)=>{
+      out.push('  '+(i+1)+'. '+(V(b,'nama')||'—')+(V(b,'peran')?' — '+V(b,'peran'):'')+(V(b,'periode')?' ('+V(b,'periode')+')':''));
+      if(V(b,'isi')) out.push('     '+V(b,'isi'));
+    });
+    out.push('');
+  }
+  if(F.hard||F.apps||F.soft||F.bahasa){
+    out.push('07 · KEAHLIAN');
+    if(F.hard){ out.push('Hard skill:'); L(F.hard).forEach(x=>out.push('  - '+x)); }
+    if(F.apps){ out.push('Aplikasi:'); L(F.apps).forEach(x=>out.push('  - '+x)); }
+    if(F.soft){ out.push('Soft skill + bukti:'); L(F.soft).forEach(x=>out.push('  - '+x)); }
+    if(F.bahasa){ out.push('Bahasa:'); L(F.bahasa).forEach(x=>out.push('  - '+x)); }
+    out.push('');
+  }
+  if(F.sertif||F.prestasi||F.karya){
+    out.push('08 · SERTIFIKAT, PRESTASI & KARYA');
+    if(F.sertif){ out.push('Sertifikat / pelatihan:'); L(F.sertif).forEach(x=>out.push('  - '+x)); }
+    if(F.prestasi){ out.push('Penghargaan / lomba:'); L(F.prestasi).forEach(x=>out.push('  - '+x)); }
+    if(F.karya){ out.push('Karya / proyek:'); L(F.karya).forEach(x=>out.push('  - '+x)); }
+    out.push('');
+  }
+  const cks=['ck1','ck2','ck3','ck4','ck5'].map(k=>F[k]);
+  if(cks.some(Boolean)){
+    out.push('09 · PERIKSA SEBELUM DIKIRIM');
+    const cT=[
+      'Isi sesuai posisi yang dilamar',
+      'Cukup 1 halaman (maks 2 bila pengalaman banyak)',
+      'Tanggal, ejaan, dan kontak sudah benar',
+      'Setiap klaim bisa dibuktikan saat wawancara',
+      'File disimpan sebagai PDF dengan nama rapi'
+    ];
+    cks.forEach((v,i)=>out.push('  ['+(v?'x':' ')+'] '+cT[i]));
+    out.push('');
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+/* ── Aksi ── */
+const statusEl=document.getElementById('status');
+let stT;
+function say(msg){ statusEl.textContent=msg; statusEl.classList.add('show'); clearTimeout(stT); stT=setTimeout(()=>statusEl.classList.remove('show'),6000); }
+function shake(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+const panel=document.querySelector('.draft-panel');
+panel.addEventListener('animationend',()=>panel.classList.remove('shake'));
+
+document.getElementById('btnCopy').addEventListener('click',async()=>{
+  const d=compose();
+  if(!d){ say('Belum ada jawaban untuk disalin — isi Bagian 01 dulu.'); shake(panel); return; }
+  try{ await navigator.clipboard.writeText(d); say('Draft tersalin — tempel ke dokumen Word/Google Docs.'); }
+  catch(err){
+    const ta=document.createElement('textarea'); ta.value=d; ta.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e2){}
+    ta.remove();
+    say(ok? 'Draft tersalin — tempel ke dokumen.' : 'Gagal menyalin otomatis — blok teks di atas lalu salin manual.');
+  }
+});
+document.getElementById('btnDl').addEventListener('click',()=>{
+  const d=compose();
+  if(!d){ say('Belum ada jawaban untuk diunduh.'); shake(panel); return; }
+  const nm=((collect().statics.nama||'').trim()||'NamaLengkap').replace(/\s+/g,'_');
+  const pos=((collect().statics.pos||'').trim()||'Posisi').split(/[—,\-|]/)[0].trim().replace(/\s+/g,'_');
+  const blob=new Blob([d+'\n'],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='draft-cv_'+nm+'_'+pos+'.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  say('File diunduh: draft-cv_'+nm+'_'+pos+'.txt');
+});
+document.getElementById('btnWa').addEventListener('click',()=>{
+  const d=compose();
+  if(!d){ say('Belum ada jawaban untuk dikirim.'); shake(panel); return; }
+  const cut=d.length>1700;
+  const url='https://wa.me/?text='+encodeURIComponent(cut? d.slice(0,1700)+'\n…(lanjutan ada di halaman asli)' : d);
+  const w=window.open(url,'_blank','noopener');
+  say(w? (cut? 'WhatsApp terbuka — draft dipotong 1.700 karakter, salin manual untuk versi penuh.' : 'WhatsApp terbuka — pilih chat tujuan.')
+       : 'Popup diblokir browser — klik lagi, atau pakai “Salin draft”.');
+});
+document.getElementById('btnReset').addEventListener('click',()=>{
+  if(!confirm('Hapus semua isian di halaman ini? Tindakan tidak bisa dibatalkan.')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ── Input → simpan + perbarui ── */
+function scheduleAll(){ scheduleSave(); updateAll(); }
+document.addEventListener('input',e=>{ if(e.target.closest && e.target.closest('.wrap')) scheduleAll(); });
+document.addEventListener('change',e=>{ if(e.target.closest && e.target.closest('.wrap')) scheduleAll(); });
+updateAll();
+</script>
+</body>
+</html>
