@@ -941,9 +941,7 @@ function updateAll(){
   document.getElementById('grandS').textContent=secF+' dari '+secs.length+' bagian terisi';
   document.getElementById('prog').style.transform='scaleX('+(pct/100).toFixed(3)+')';
   /* nama file PDF */
-  const nm=((collect().statics.nama||'').trim()||'NamaLengkap').replace(/\s+/g,'_');
-  const pos=((collect().statics.pos||'').trim()||'Posisi').split(/[—,\-|]/)[0].trim().replace(/\s+/g,'_');
-  document.getElementById('pdfName').textContent='CV_'+nm+'_'+pos+'.pdf';
+  document.getElementById('pdfName').textContent=dlName('.pdf');
   /* draft */
   const draft=compose();
   const out=document.getElementById('draftOut');
